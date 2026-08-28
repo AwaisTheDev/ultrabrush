@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { services, type Service } from "../../data/services";
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const title = `${service.name} Melbourne | Ultra Brush`;
+const description = `${service.summary} Contact Ultra Brush for a free quote across Melbourne CBD, northern and inner-northern suburbs.`;
+---
+
+<BaseLayout title={title} description={description} image={service.image}>
+  <header class="page-hero" style={`--hero-image: url('${service.image}')`}>
+    <div class="container">
+      <span class="eyebrow">Ultra Brush services</span>
+      <h1>{service.name}</h1>
+      <p class="lede">{service.summary}</p>
+    </div>
+  </header>
+  <section class="section page-content">
+    <div class="service-detail container">
+      <img src={service.image} alt={service.alt} width="820" height="820" />
+      <div class="copy-stack">
+        <span class="eyebrow">Reliable local workmanship</span>
+        <h2>Good preparation. Clear communication. A lasting result.</h2>
+        <p class="lede">{service.description}</p>
+        <ul class="check-list">
+          {service.features.map((feature) => <li>{feature}</li>)}
+          <li>Free, no-obligation quote</li>
+          <li>Service throughout metropolitan Melbourne</li>
+        </ul>
+        <div><a class="button dark" href={`/contact/?service=${service.slug}`}>Request a quote or booking</a></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

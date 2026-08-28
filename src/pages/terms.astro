@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Terms of Service | Ultra Brush";
+const description = "Terms for using the Ultra Brush website and requesting painting, restoration and property improvement quotes in Melbourne.";
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <header class="page-hero" style="--hero-image: url('/images/hero-exterior.jpg')">
+    <div class="container">
+      <span class="eyebrow">Legal</span>
+      <h1>Terms of Service</h1>
+      <p class="lede">This website is provided to help Melbourne clients understand our services and request a quote or booking.</p>
+    </div>
+  </header>
+  <section class="section page-content">
+    <div class="legal container">
+      <p>By using ultrabrush.com.au you agree that the site is for information and enquiry only. Quotes are no-obligation until both parties confirm the scope, timing and price in writing.</p>
+      <h2>Quotes and bookings</h2>
+      <p>Submitting the contact form is a request, not a confirmed booking. We will confirm availability, access and the agreed works before a start date is locked in.</p>
+      <h2>Service area</h2>
+      <p>We primarily service metropolitan Melbourne, including Melbourne CBD, Craigieburn, Epping, Thomastown, Brunswick, Collingwood, Preston and surrounding suburbs.</p>
+      <h2>Contact</h2>
+      <p>For project questions call <a href="tel:+61438285242">0438 285 242</a> or email <a href="mailto:info@ultrabrush.com.au">info@ultrabrush.com.au</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

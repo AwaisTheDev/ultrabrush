@@ -1,0 +1,196 @@
+---
+import "../styles/global.css";
+import { services } from "../data/services";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  image = "/images/hero-exterior.jpg",
+  noindex = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const currentPath = Astro.url.pathname;
+const headerNav = [
+  { href: "/", label: "Home" },
+  { href: "/services/", label: "Services" },
+  { href: "/gallery/", label: "Projects" },
+  { href: "/testimonials/", label: "Reviews" },
+  { href: "/about/", label: "About" },
+];
+const isCurrent = (href: string) =>
+  href === "/" ? currentPath === "/" : currentPath === href || currentPath.startsWith(href);
+const footerNav = [
+  ...headerNav,
+  { href: "/faqs/", label: "FAQs" },
+  { href: "/contact/", label: "Contact" },
+];
+const localBusiness = {
+  "@context": "https://schema.org",
+  "@type": ["HousePainter", "HomeAndConstructionBusiness"],
+  name: "Ultra Brush Painting & Restoration",
+  url: "https://ultrabrush.com.au",
+  image: new URL(image, Astro.site),
+  logo: new URL("/images/logo.svg", Astro.site),
+  email: "info@ultrabrush.com.au",
+  telephone: "+61438285242",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Melbourne",
+    addressRegion: "VIC",
+    addressCountry: "AU",
+  },
+  areaServed: [
+    "Melbourne",
+    "Melbourne CBD",
+    "Craigieburn",
+    "Epping",
+    "Thomastown",
+    "Brunswick",
+    "Collingwood",
+    "Preston",
+  ],
+  description,
+  priceRange: "$$",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Painting, restoration and property improvement services",
+    itemListElement: services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.name,
+        url: new URL(`/services/${service.slug}/`, Astro.site),
+      },
+    })),
+  },
+  sameAs: [],
+};
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#141f38" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_AU" />
+    <meta property="og:site_name" content="Ultra Brush" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+    <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} is:inline />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="topbar">
+      <div class="container">
+        <span>Painting, restoration & property improvements across Melbourne</span>
+        <span>
+          <a href="tel:+61438285242">0438 285 242</a>
+          &nbsp; · &nbsp;
+          <a href="mailto:info@ultrabrush.com.au">info@ultrabrush.com.au</a>
+        </span>
+      </div>
+    </div>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Ultra Brush home">
+          <img src="/images/logo.svg" width="200" height="76" alt="Ultra Brush" />
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">☰</button>
+        <div class="nav-links" id="nav-links">
+          {headerNav.map((item) => (
+            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
+          ))}
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <section class="cta-band">
+      <div class="container">
+        <div>
+          <h2>Let’s improve your property.</h2>
+          <p>Tell us what needs attention and we’ll arrange a free, no-obligation quote anywhere across Melbourne.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="button dark" href="/contact/">Request a quote</a>
+          <a class="button secondary" href="tel:+61438285242">Call 0438 285 242</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h3>Ultra Brush</h3>
+            <p>Reliable painting, restoration, flooring, gardening and small renovations for Melbourne homeowners, landlords, property managers, real estate agents, builders, designers and businesses.</p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <ul>
+              {footerNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>Services</h3>
+            <ul>
+            {services.map((service) => (
+              <li><a href={`/services/${service.slug}/`}>{service.shortName}</a></li>
+            ))}
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              <li><a href="tel:+61438285242">0438 285 242</a></li>
+              <li><a href="tel:+61481113066">0481 113 066</a></li>
+              <li><a href="mailto:info@ultrabrush.com.au">info@ultrabrush.com.au</a></li>
+              <li>Melbourne CBD, Craigieburn, Epping, Thomastown, Brunswick, Collingwood, Preston & surrounds</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© {new Date().getFullYear()} Ultra Brush Painting & Restoration</span>
+          <span>
+            <a href="/privacy/">Privacy Policy</a>
+            &nbsp;·&nbsp;
+            <a href="/terms/">Terms of Service</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+    <a class="quote-fab" href="/contact/">Get a free quote</a>
+    <a class="mobile-call" href="tel:+61438285242" aria-label="Call Ultra Brush">Call now</a>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+      const links = document.querySelector<HTMLElement>("#nav-links");
+      toggle?.addEventListener("click", () => {
+        const open = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!open));
+        toggle.textContent = open ? "☰" : "×";
+        links?.classList.toggle("open", !open);
+      });
+    </script>
+  </body>
+</html>

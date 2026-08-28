@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { faqs } from "../data/faqs";
+
+const title = "FAQs | Ultra Brush Painting & Restoration Melbourne";
+const description =
+  "Answers about Ultra Brush quotes, bookings, service areas across Melbourne CBD, Craigieburn, Epping, Thomastown, Brunswick, Collingwood and Preston.";
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} image="/images/hero-exterior.jpg">
+  <header class="page-hero" style="--hero-image: url('/images/hero-exterior.jpg')">
+    <div class="container">
+      <span class="eyebrow">FAQs</span>
+      <h1>Straight answers<br />before you enquire.</h1>
+      <p class="lede">How quotes, bookings and Melbourne service areas work — so homeowners, property managers and commercial clients can get in touch quickly.</p>
+    </div>
+  </header>
+  <section class="section page-content">
+    <div class="container">
+      <div class="faq-list">
+        {faqs.map((item) => (
+          <details>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />
+</BaseLayout>

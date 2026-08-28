@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "About Ultra Brush | Melbourne Painting & Restoration";
+const description = "Meet Ultra Brush, a Melbourne painting and property improvement team known for reliable service, clear communication and quality workmanship.";
+---
+
+<BaseLayout title={title} description={description} image="/images/commercial.jpg">
+  <header class="page-hero" style="--hero-image: url('/images/commercial.jpg')">
+    <div class="container">
+      <span class="eyebrow">About Ultra Brush</span>
+      <h1>Trade experience.<br />A better service mindset.</h1>
+      <p class="lede">We help Melbourne property owners improve and maintain their spaces without the usual uncertainty of coordinating multiple trades.</p>
+    </div>
+  </header>
+  <section class="section page-content">
+    <div class="about-grid container">
+      <div class="image-stack">
+        <img src="/images/renovation.jpg" alt="Ultra Brush tradesperson completing renovation work" width="720" height="900" />
+        <img src="/images/deck.jpg" alt="Completed timber restoration project" width="480" height="420" />
+      </div>
+      <div class="copy-stack">
+        <span class="eyebrow">Our approach</span>
+        <h2>Professional property care, made straightforward.</h2>
+        <p class="lede">Ultra Brush is a Melbourne-based painting, restoration and property improvement business serving homeowners, landlords, property managers, real estate agents, builders, designers, businesses and commercial property owners.</p>
+        <p>For more than seven years, we have built our work around the details that clients remember: arriving when promised, explaining options clearly, preparing surfaces properly, keeping spaces tidy and standing behind the result.</p>
+        <p>What sets us apart is a practical multi-service approach. We coordinate painting, restoration, flooring, gardening and smaller renovation needs through one team — useful for recurring clients, real-estate partners and commercial sites as well as a single home.</p>
+        <p>We work across metropolitan Melbourne, with a focus on Melbourne CBD, Craigieburn, Epping, Thomastown, Brunswick, Collingwood, Preston and surrounding suburbs.</p>
+        <ul class="check-list">
+          <li>Quality workmanship without shortcuts</li>
+          <li>Clear, practical advice and transparent quotes</li>
+          <li>Respect for your property, time and occupants</li>
+          <li>Residential, real estate, builder and commercial experience</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

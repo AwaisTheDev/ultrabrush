@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Painting & Restoration Projects Melbourne | Ultra Brush";
+const description = "View recent Ultra Brush residential and commercial painting, heritage restoration, renovation and timber finishing work across Melbourne.";
+const projects = [
+  ["/images/interior.jpg", "Interior painting", "Premium interior repaint with heritage details"],
+  ["/images/heritage.jpg", "Heritage restoration", "Restored window surrounds and exterior finishes"],
+  ["/images/commercial.jpg", "Commercial painting", "Large-scale exterior coating and maintenance"],
+  ["/images/deck.jpg", "Deck restoration", "Repaired and refinished timber entrance deck"],
+  ["/images/fence.jpg", "Exterior timber", "Freshly painted picket fence and posts"],
+  ["/images/renovation.jpg", "Small renovations", "Coordinated door and interior upgrade"],
+];
+---
+
+<BaseLayout title={title} description={description} image="/images/heritage.jpg">
+  <header class="page-hero" style="--hero-image: url('/images/heritage.jpg')">
+    <div class="container">
+      <span class="eyebrow">Project gallery</span>
+      <h1>Work that speaks<br />for itself.</h1>
+      <p class="lede">A portfolio of residential and commercial painting, restoration and property improvement projects across Melbourne.</p>
+    </div>
+  </header>
+  <section class="section page-content">
+    <div class="container">
+      <div class="project-grid">
+        {projects.map(([image, label, alt]) => (
+          <figure class="project" style="margin:0">
+            <img src={image} alt={alt} width="760" height="760" />
+            <figcaption class="project-label">{label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Privacy Policy | Ultra Brush";
+const description = "How Ultra Brush collects and uses enquiry details when you request a quote or booking through ultrabrush.com.au.";
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <header class="page-hero" style="--hero-image: url('/images/hero-exterior.jpg')">
+    <div class="container">
+      <span class="eyebrow">Legal</span>
+      <h1>Privacy Policy</h1>
+      <p class="lede">We only collect what we need to respond to quotes, bookings and project enquiries.</p>
+    </div>
+  </header>
+  <section class="section page-content">
+    <div class="legal container">
+      <p>Ultra Brush Painting & Restoration (“we”) uses this website to receive enquiries for painting, restoration and property improvement work in Melbourne.</p>
+      <h2>What we collect</h2>
+      <p>When you send a quote or booking request, we collect your name, phone number, email, suburb, client type, request type, preferred start date and project details. Calls to our published numbers are handled directly by our team.</p>
+      <h2>How we use it</h2>
+      <p>We use this information only to respond to your enquiry, prepare a quote, schedule work and communicate about the job. We do not sell your details.</p>
+      <h2>Contact</h2>
+      <p>Questions about this policy can be sent to <a href="mailto:info@ultrabrush.com.au">info@ultrabrush.com.au</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

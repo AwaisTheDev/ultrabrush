@@ -1,0 +1,303 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { services } from "../data/services";
+import { testimonials } from "../data/testimonials";
+import { faqs } from "../data/faqs";
+import { serviceAreas } from "../data/areas";
+
+const title = "Melbourne Painters & Property Restoration | Ultra Brush";
+const description =
+  "Melbourne painting, restoration, flooring, gardening and small renovations for homes, rentals and commercial properties. Serving CBD, Craigieburn, Epping, Thomastown, Brunswick, Collingwood and Preston.";
+const projects = [
+  { image: "/images/heritage.jpg", label: "Heritage exterior restoration", alt: "Restored Melbourne heritage home exterior" },
+  { image: "/images/interior.jpg", label: "Interior painting", alt: "Premium dark teal interior painting" },
+  { image: "/images/commercial.jpg", label: "Commercial painting", alt: "Commercial painter working safely at height" },
+  { image: "/images/deck.jpg", label: "Timber deck restoration", alt: "Restored timber deck and entrance" },
+  { image: "/images/fence.jpg", label: "Exterior timber finishes", alt: "Freshly painted white timber fence" },
+];
+const audiences = [
+  ["01", "Homeowners", "Thoughtful improvements that protect your home and reflect how you want it to feel."],
+  ["02", "Landlords", "Reliable make-good work, rental refreshes and maintenance across a property portfolio."],
+  ["03", "Property managers", "Dependable updates with fewer moving parts and clear communication."],
+  ["04", "Real estate agents", "Pre-sale presentation, vacancy works and practical repairs delivered promptly."],
+  ["05", "Builders", "Coordinated painting, restoration and finishing that keeps the programme moving."],
+  ["06", "Designers", "Careful colour, surface and heritage matching that respects the specified finish."],
+  ["07", "Businesses", "Professional finishes and planned work that minimises disruption to your operation."],
+  ["08", "Commercial owners", "One team for painting, restoration and property improvements across commercial sites."],
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="hero" style="--hero-image: url('/images/hero-exterior.jpg')">
+    <div class="hero-content container">
+      <span class="eyebrow">Melbourne painting & restoration</span>
+      <h1>Quality work that brings your <em>property back to life.</em></h1>
+      <p class="lede">Melbourne painting, restoration, flooring, gardening and small renovations — one reliable team for homeowners, landlords, property managers, real estate, builders, designers and businesses.</p>
+      <div class="hero-actions">
+        <a class="button" href="/contact/">Get a free quote <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="/services/">Explore services</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-marquee" aria-label="Why clients choose Ultra Brush">
+    <div class="trust-marquee-inner">
+      <div class="trust-marquee-track">
+        {Array.from({ length: 3 }).map(() => (
+          <>
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.2"/><path d="M12 8.2V12l2.6 1.6"/></svg>
+              </span>
+              7+ years hands-on experience
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-5.4-6.5-10.1A6.5 6.5 0 0 1 12 4.4a6.5 6.5 0 0 1 6.5 6.5C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.1"/></svg>
+              </span>
+              Melbourne local service area
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="2.3"/><circle cx="16" cy="8.4" r="2"/><path d="M4.8 17.6c.4-2.4 2.3-3.8 4.3-3.8s3.9 1.4 4.3 3.8"/><path d="M13.2 13.9c1.7-.3 3.3.8 3.8 2.8"/></svg>
+              </span>
+              One team, multiple property services
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 5 6.5v5.2c0 4.4 2.9 7.4 7 8.8 4.1-1.4 7-4.4 7-8.8V6.5L12 3Z"/><path d="m8.7 12 2.2 2.2 4.4-4.4"/></svg>
+              </span>
+              Fully insured
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4h5.2L18 8.8V20H8z"/><path d="M13 4v5h5"/><path d="M10.5 13h5M10.5 16.2h3.5"/></svg>
+              </span>
+              Clear quotes
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 14.2 9.8a3.1 3.1 0 1 0-2-2L3 17v2h2Z"/><path d="m16.7 5.2 2.1 2.1"/></svg>
+              </span>
+              Tidy workmanship
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3.5V7M16 3.5V7M4 10h16"/><path d="M12 13.2v3.2l2.1 1.2"/></svg>
+              </span>
+              Reliable scheduling
+            </div>
+          </>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-heading split">
+        <div>
+          <span class="eyebrow">What we do</span>
+          <h2 id="services-title">Property improvements, handled properly.</h2>
+        </div>
+        <p class="lede">Painting, restoration, flooring, gardening and small renovations — coordinated through one team instead of a string of separate trades.</p>
+      </div>
+      <div class="services-grid">
+        {services.map((service) => (
+          <a class="service-card" href={`/services/${service.slug}/`}>
+            <div class="service-card-media">
+              <img src={service.image} alt={service.alt} width="720" height="720" loading="lazy" />
+            </div>
+            <div class="service-card-body">
+              <h3>{service.name}</h3>
+              <p>{service.summary}</p>
+              <span class="arrow">View service →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="about-title">
+    <div class="about-grid container">
+      <div class="image-stack">
+        <img src="/images/commercial.jpg" alt="Ultra Brush painter working on a Melbourne commercial property" width="720" height="900" loading="lazy" />
+        <img src="/images/interior.jpg" alt="Detailed interior painting result" width="480" height="420" loading="lazy" />
+      </div>
+      <div class="copy-stack">
+        <div>
+          <span class="eyebrow">Why Ultra Brush</span>
+          <h2 id="about-title">A practical partner for every property.</h2>
+        </div>
+        <p class="lede">Good trade work should feel straightforward. We turn up, explain the work clearly, protect your property and focus on a finish that lasts.</p>
+        <ul class="check-list">
+          <li>One point of contact for painting, repairs and maintenance</li>
+          <li>Solutions tailored to homes, rentals and commercial spaces</li>
+          <li>Detailed preparation and quality materials</li>
+          <li>Respectful, tidy service from quote to clean-up</li>
+        </ul>
+        <div><a class="button dark" href="/about/">Meet Ultra Brush</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark-section">
+    <div class="container">
+      <div class="section-heading split">
+        <div>
+          <span class="eyebrow">Who we help</span>
+          <h2>Built around the way you manage property.</h2>
+        </div>
+        <p class="lede">Responsive service and clear communication for one home, a rental portfolio or a busy commercial site.</p>
+      </div>
+      <div class="audience-grid">
+        {audiences.map(([num, name, copy]) => (
+          <div class="audience-card">
+            <span>{num}</span>
+            <h3>{name}</h3>
+            <p>{copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section-heading split">
+        <div>
+          <span class="eyebrow">Recent work</span>
+          <h2 id="projects-title">Results you can see.</h2>
+        </div>
+        <p class="lede">A selection of painting, restoration and property improvement projects completed by the Ultra Brush team.</p>
+      </div>
+      <div class="project-grid">
+        {projects.map((project) => (
+          <a class="project" href="/gallery/">
+            <img src={project.image} alt={project.alt} width="760" height="760" loading="lazy" />
+            <span class="project-label">{project.label}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="reviews-title">
+    <div class="container">
+      <div class="section-heading split">
+        <div>
+          <span class="eyebrow">Testimonials</span>
+          <h2 id="reviews-title">What Melbourne clients say.</h2>
+        </div>
+        <p class="lede">A sample of feedback from homeowners, landlords and property managers. <a href="/testimonials/">Read all reviews →</a></p>
+      </div>
+      <div class="reviews-grid">
+        {testimonials.slice(0, 4).map((item) => (
+          <blockquote class="review-card">
+            <p>“{item.quote}”</p>
+            <footer>
+              <strong>{item.name}</strong>
+              <span>{item.role}</span>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section process-section" aria-labelledby="process-title">
+    <div class="container">
+      <div class="section-heading split">
+        <div>
+          <span class="eyebrow">How it works</span>
+          <h2 id="process-title">From first call to final clean-up.</h2>
+        </div>
+        <p class="lede">A simple, reliable process so you always know what happens next — without chasing quotes or coordinating extra trades.</p>
+      </div>
+      <ol class="process-grid">
+        <li class="process-step">
+          <span class="process-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4.8 19.2 19.2 4.8M9.2 4.8h10v10"/></svg>
+          </span>
+          <h3>Tell us what you need</h3>
+          <p>Call, email or send a few details through our quote form. Photos of the property help us prepare.</p>
+        </li>
+        <li class="process-step">
+          <span class="process-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V7.2A2.2 2.2 0 0 1 6.2 5h11.6A2.2 2.2 0 0 1 20 7.2V19l-3.4-2H7.4L4 19Z"/><path d="M8 10h8M8 13.2h5"/></svg>
+          </span>
+          <h3>Site visit & quote</h3>
+          <p>We assess the work in person and provide a clear, no-obligation proposal covering scope, timing and cost.</p>
+        </li>
+        <li class="process-step">
+          <span class="process-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3.5V7M16 3.5V7M4 10h16"/></svg>
+          </span>
+          <h3>Careful preparation</h3>
+          <p>We plan access, protect surrounding areas and prepare surfaces properly before any finishing work begins.</p>
+        </li>
+        <li class="process-step">
+          <span class="process-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 13.2 9.4 17.6 19 8"/></svg>
+          </span>
+          <h3>Quality finish</h3>
+          <p>We complete the work, tidy the site and walk through the result with you before we leave.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section promise-section" aria-labelledby="promise-title">
+    <div class="promise container">
+      <div class="promise-media">
+        <img src="/images/heritage.jpg" alt="Restored Melbourne heritage home exterior" width="760" height="900" loading="lazy" />
+      </div>
+      <div class="promise-copy">
+        <span class="eyebrow">Our promise</span>
+        <h2 id="promise-title">Work we are proud to put our name to.</h2>
+        <blockquote>“Clear advice, reliable service and workmanship that lasts — without the usual uncertainty of coordinating multiple trades.”</blockquote>
+        <ul class="promise-points">
+          <li>We turn up when we say we will</li>
+          <li>We protect your property while we work</li>
+          <li>We stand behind the finished result</li>
+        </ul>
+        <p class="promise-sign">Ultra Brush Painting & Restoration · Melbourne</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-heading" style="text-align:center; justify-items:center;">
+        <span class="eyebrow">Frequently asked</span>
+        <h2 id="faq-title">Before we get started.</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.slice(0, 5).map((item) => (
+          <details>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+      <p class="faq-more"><a href="/faqs/">View all FAQs →</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="areas-title">
+    <div class="container">
+      <div class="section-heading split">
+        <div>
+          <span class="eyebrow">Service area</span>
+          <h2 id="areas-title">Melbourne CBD, north and inner-north.</h2>
+        </div>
+        <p class="lede">Local work across metropolitan Melbourne, with a focus on these suburbs and the areas around them.</p>
+      </div>
+      <ul class="areas">
+        {serviceAreas.map((area) => <li>{area}</li>)}
+        <li>Surrounding suburbs</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

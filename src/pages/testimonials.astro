@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { testimonials } from "../data/testimonials";
+
+const title = "Client Testimonials | Ultra Brush Melbourne";
+const description =
+  "Read what Melbourne homeowners, landlords and property managers say about Ultra Brush painting, restoration and property improvement work.";
+const reviewSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Ultra Brush Painting & Restoration",
+  review: testimonials.map((item) => ({
+    "@type": "Review",
+    author: { "@type": "Person", name: item.name },
+    reviewBody: item.quote,
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} image="/images/interior.jpg">
+  <header class="page-hero" style="--hero-image: url('/images/interior.jpg')">
+    <div class="container">
+      <span class="eyebrow">Testimonials</span>
+      <h1>Trusted by Melbourne<br />property owners.</h1>
+      <p class="lede">Homeowners, landlords, property managers, real estate partners and commercial clients come back to Ultra Brush because the work is tidy, reliable and easy to organise.</p>
+    </div>
+  </header>
+  <section class="section page-content">
+    <div class="container">
+      <div class="reviews-grid">
+        {testimonials.map((item) => (
+          <blockquote class="review-card">
+            <p>“{item.quote}”</p>
+            <footer>
+              <strong>{item.name}</strong>
+              <span>{item.role}</span>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(reviewSchema)} is:inline />
+</BaseLayout>

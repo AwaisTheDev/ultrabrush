@@ -1,0 +1,81 @@
+---
+import { services } from "../data/services";
+
+interface Props {
+  id?: string;
+  heading?: string;
+  subheading?: string;
+  compact?: boolean;
+  showTrust?: boolean;
+}
+
+const {
+  id = "quote-form",
+  heading = "Get a free quote",
+  subheading = "",
+  compact = false,
+  showTrust = true,
+} = Astro.props;
+---
+
+<form class:list={["quote-form", compact && "quote-form-compact"]} id={id}>
+  {heading && (
+    <div class="quote-form-heading">
+      {subheading && <span>{subheading}</span>}
+      <h3>{heading}</h3>
+    </div>
+  )}
+  {showTrust && (
+    <ul class="quote-trust" aria-label="Quote benefits">
+      <li>Fast quote response</li>
+      <li>Fully licensed &amp; insured</li>
+    </ul>
+  )}
+  <div class="field">
+    <label for={`${id}-name`}>Name *</label>
+    <input id={`${id}-name`} name="name" autocomplete="name" required />
+  </div>
+  <div class="field">
+    <label for={`${id}-email`}>Email address *</label>
+    <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+  </div>
+  <div class="field">
+    <label for={`${id}-phone`}>Phone number *</label>
+    <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" required />
+  </div>
+  <div class="field">
+    <label for={`${id}-suburb`}>Postcode *</label>
+    <input id={`${id}-suburb`} name="suburb" autocomplete="postal-code" required />
+  </div>
+  {!compact && (
+    <div class="field full">
+      <label for={`${id}-message`}>Message *</label>
+      <textarea id={`${id}-message`} name="message" placeholder="Tell us about your project…" required></textarea>
+    </div>
+  )}
+  <div class="field full">
+    <label for={`${id}-service`}>Service</label>
+    <select id={`${id}-service`} name="service">
+      <option value="General property enquiry">Choose a service</option>
+      {services.map((service) => (
+        <option value={service.name}>{service.name}</option>
+      ))}
+    </select>
+  </div>
+  <div class="field full quote-form-action">
+    <button class="button" type="submit">Send enquiry</button>
+  </div>
+</form>
+
+<script is:inline define:vars={{ formId: id }}>
+  const form = document.getElementById(formId);
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const subject = encodeURIComponent(`Quote request: ${data.get("service")} — ${data.get("suburb")}`);
+    const body = encodeURIComponent(
+      `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nPhone: ${data.get("phone")}\nPostcode: ${data.get("suburb")}\nService: ${data.get("service")}\n\nMessage:\n${data.get("message") || "Not provided"}`
+    );
+    location.href = `mailto:info@ultrabrush.com.au?subject=${subject}&body=${body}`;
+  });
+</script>

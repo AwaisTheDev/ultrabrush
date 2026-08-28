@@ -1,0 +1,107 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { services } from "../data/services";
+
+const title = "Free Quote or Booking Melbourne | Contact Ultra Brush";
+const description = "Request a free quote or booking from Ultra Brush for painting, restoration or property improvements in Melbourne. Call 0438 285 242 or send your project details.";
+---
+
+<BaseLayout title={title} description={description} image="/images/deck.jpg">
+  <header class="page-hero" style="--hero-image: url('/images/deck.jpg')">
+    <div class="container">
+      <span class="eyebrow">Quote or booking</span>
+      <h1>Tell us about<br />your property.</h1>
+      <p class="lede">Request a free quote, suggest a preferred start date, and we will confirm the next step for homes, rentals and commercial sites across Melbourne.</p>
+    </div>
+  </header>
+  <section class="section page-content">
+    <div class="contact-grid container">
+      <div>
+        <span class="eyebrow">Contact Ultra Brush</span>
+        <h2>Let’s talk through the job.</h2>
+        <p class="lede" style="margin-top:1rem">For the fastest response, call us during business hours. You can also email or use the form and we’ll reply as soon as possible.</p>
+        <div class="contact-cards">
+          <a class="contact-card" href="tel:+61438285242"><small>Call us</small><strong>0438 285 242</strong></a>
+          <a class="contact-card" href="tel:+61481113066"><small>Alternative number</small><strong>0481 113 066</strong></a>
+          <a class="contact-card" href="mailto:info@ultrabrush.com.au"><small>Email</small><strong>info@ultrabrush.com.au</strong></a>
+          <div class="contact-card"><small>Service area</small><strong>Melbourne CBD, Craigieburn, Epping, Thomastown, Brunswick, Collingwood, Preston & surrounds</strong></div>
+        </div>
+      </div>
+      <form class="form" id="quote-form">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="suburb">Property suburb</label>
+          <input id="suburb" name="suburb" autocomplete="address-level2" required />
+        </div>
+        <div class="field">
+          <label for="client">I am a</label>
+          <select id="client" name="client">
+            <option value="Homeowner">Homeowner</option>
+            <option value="Landlord">Landlord</option>
+            <option value="Property manager">Property manager</option>
+            <option value="Real estate agent">Real estate agent</option>
+            <option value="Builder">Builder</option>
+            <option value="Designer">Designer</option>
+            <option value="Business / commercial">Business / commercial</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="request">I need a</label>
+          <select id="request" name="request">
+            <option value="Quote">Free quote</option>
+            <option value="Booking">Booking</option>
+            <option value="Quote and booking">Quote and booking</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="start">Preferred start date</label>
+          <input id="start" name="start" type="date" />
+        </div>
+        <div class="field">
+          <label for="service">Service needed</label>
+          <select id="service" name="service">
+            <option value="General enquiry">Choose a service</option>
+            {services.map((service) => <option value={service.name} data-slug={service.slug}>{service.name}</option>)}
+          </select>
+        </div>
+        <div class="field full">
+          <label for="message">What would you like done?</label>
+          <textarea id="message" name="message" placeholder="A short description of the property and work required…" required></textarea>
+        </div>
+        <div class="field full">
+          <button class="button dark" type="submit">Send quote or booking request</button>
+          <small>This opens your email app with the details ready to send. For urgent enquiries, please call us.</small>
+        </div>
+      </form>
+    </div>
+  </section>
+  <script>
+    const form = document.querySelector<HTMLFormElement>("#quote-form");
+    const params = new URLSearchParams(location.search);
+    const requestedService = params.get("service");
+    if (requestedService) {
+      const option = form?.querySelector<HTMLOptionElement>(`option[data-slug="${CSS.escape(requestedService)}"]`);
+      if (option) option.selected = true;
+    }
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const subject = encodeURIComponent(`Quote/booking: ${data.get("service")} in ${data.get("suburb")}`);
+      const body = encodeURIComponent(
+        `Name: ${data.get("name")}\nPhone: ${data.get("phone")}\nEmail: ${data.get("email")}\nSuburb: ${data.get("suburb")}\nI am a: ${data.get("client")}\nI need a: ${data.get("request")}\nPreferred start: ${data.get("start") || "Flexible"}\nService: ${data.get("service")}\n\nProject details:\n${data.get("message")}`
+      );
+      location.href = `mailto:info@ultrabrush.com.au?subject=${subject}&body=${body}`;
+    });
+  </script>
+</BaseLayout>

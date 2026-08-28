@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { services } from "../../data/services";
+
+const title = "Painting & Property Services Melbourne | Ultra Brush";
+const description = "Melbourne painting, restoration, flooring, gardening and small renovations for homes, rentals and commercial properties. Free quotes and bookings.";
+---
+
+<BaseLayout title={title} description={description} image="/images/interior.jpg">
+  <header class="page-hero" style="--hero-image: url('/images/interior.jpg')">
+    <div class="container">
+      <span class="eyebrow">Melbourne property services</span>
+      <h1>One skilled team.<br />More ways to improve.</h1>
+      <p class="lede">Painting, restoration, flooring, gardening and small renovations — a practical multi-service approach for homeowners, landlords, property managers, real estate, builders, designers and commercial clients.</p>
+    </div>
+  </header>
+  <section class="section page-content">
+    <div class="container">
+      <div class="services-grid">
+        {services.map((service) => (
+          <a class="service-card" href={`/services/${service.slug}/`}>
+            <div class="service-card-media">
+              <img src={service.image} alt={service.alt} width="720" height="720" />
+            </div>
+            <div class="service-card-body">
+              <h2>{service.name}</h2>
+              <p>{service.summary}</p>
+              <span class="arrow">Service details →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
