@@ -27,8 +27,19 @@ const audiences = [
 ];
 ---
 
-<BaseLayout title={title} description={description}>
-  <section class="hero" style="--hero-image: url('/images/hero-exterior.jpg')">
+<BaseLayout title={title} description={description} image="/images/hero-banner.jpg">
+  <section class="hero hero-banner">
+    <img
+      class="hero-banner-img"
+      src="/images/hero-banner.jpg"
+      width="1536"
+      height="1024"
+      alt="Ultra Brush Painting & Restoration. Excellence in every detail — premium painting, restoration and property maintenance across Melbourne."
+    />
+    <div class="hero-banner-hotspots">
+      <a class="hero-hotspot hero-hotspot-quote" href="/contact/"><span class="sr-only">Get a free quote</span></a>
+      <a class="hero-hotspot hero-hotspot-phone" href="tel:+61438285242"><span class="sr-only">Call 0438 285 242</span></a>
+    </div>
     <div class="hero-content container">
       <span class="eyebrow">Melbourne painting & restoration</span>
       <h1>Quality work that brings your <em>property back to life.</em></h1>
