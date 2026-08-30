@@ -4,21 +4,35 @@ import { testimonials } from "../data/testimonials";
 
 const title = "Client Testimonials | Ultra Brush Melbourne";
 const description =
-  "Read what Melbourne homeowners, landlords and property managers say about Ultra Brush painting, restoration and property improvement work.";
+  "Read Melbourne client reviews of Ultra Brush painting, cladding, sash windows, restoration and property maintenance for homes and rentals.";
 const reviewSchema = {
-  "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": "https://ultrabrush.com.au/#business",
   name: "Ultra Brush Painting & Restoration",
   review: testimonials.map((item) => ({
     "@type": "Review",
     author: { "@type": "Person", name: item.name },
     reviewBody: item.quote,
+    itemReviewed: {
+      "@type": "LocalBusiness",
+      name: "Ultra Brush Painting & Restoration",
+    },
   })),
 };
 ---
 
-<BaseLayout title={title} description={description} image="/images/interior.jpg">
-  <header class="page-hero" style="--hero-image: url('/images/interior.jpg')">
+<BaseLayout
+  title={title}
+  description={description}
+  image="/images/reviews-banner.jpg"
+  imageAlt="Completed Melbourne exterior painting project reviewed by Ultra Brush clients"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Reviews", path: "/testimonials/" },
+  ]}
+  schema={reviewSchema}
+>
+  <header class="page-hero" style="--hero-image: url('/images/reviews-banner.jpg')">
     <div class="container">
       <span class="eyebrow">Testimonials</span>
       <h1>Trusted by Melbourne<br />property owners.</h1>
@@ -40,5 +54,4 @@ const reviewSchema = {
       </div>
     </div>
   </section>
-  <script type="application/ld+json" set:html={JSON.stringify(reviewSchema)} is:inline />
 </BaseLayout>

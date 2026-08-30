@@ -3,11 +3,21 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { services } from "../../data/services";
 
 const title = "Painting & Property Services Melbourne | Ultra Brush";
-const description = "Melbourne painting, restoration, flooring, gardening and small renovations for homes, rentals and commercial properties. Free quotes and bookings.";
+const description =
+  "Explore Ultra Brush Melbourne services: interior and exterior painting, cladding restoration, sash windows, flooring and decks, plastering, renovations and property maintenance.";
 ---
 
-<BaseLayout title={title} description={description} image="/images/interior.jpg">
-  <header class="page-hero" style="--hero-image: url('/images/interior.jpg')">
+<BaseLayout
+  title={title}
+  description={description}
+  image="/images/hero-exterior.jpg"
+  imageAlt="Melbourne home exterior painting and renovation project by Ultra Brush"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services/" },
+  ]}
+>
+  <header class="page-hero" style="--hero-image: url('/images/hero-exterior.jpg')">
     <div class="container">
       <span class="eyebrow">Melbourne property services</span>
       <h1>One skilled team.<br />More ways to improve.</h1>
@@ -20,7 +30,7 @@ const description = "Melbourne painting, restoration, flooring, gardening and sm
         {services.map((service) => (
           <a class="service-card" href={`/services/${service.slug}/`}>
             <div class="service-card-media">
-              <img src={service.image} alt={service.alt} width="720" height="720" />
+              <img src={service.image} alt={service.alt} width="720" height="720" loading="lazy" decoding="async" />
             </div>
             <div class="service-card-body">
               <h2>{service.name}</h2>

@@ -40,8 +40,8 @@ export const services: Service[] = [
     description:
       "Keep the character of your period property while making its windows easier to live with. We repair timber, replace cords, improve draught sealing and restore tired finishes.",
     features: ["Cord replacement", "Timber repairs", "Draught proofing and refinishing"],
-    image: "/images/heritage.jpg",
-    alt: "Restored heritage sash windows in Melbourne",
+    image: "/images/sash-windows.jpg",
+    alt: "Restored timber sash windows on a Melbourne weatherboard home",
   },
   {
     slug: "flooring-deck-restoration",
@@ -73,7 +73,7 @@ export const services: Service[] = [
     description:
       "Keep indoor and outdoor areas presentable with one responsive property team. We can handle one-off clean-ups or ongoing maintenance around your schedule.",
     features: ["Garden clean-ups", "Pruning and waste removal", "Planned property maintenance"],
-    image: "/images/fence.jpg",
-    alt: "Neat landscaped property with a freshly painted fence",
+    image: "/images/property-maintenance.jpg",
+    alt: "Tidy Melbourne garden and painted fence after property maintenance",
   },
 ];

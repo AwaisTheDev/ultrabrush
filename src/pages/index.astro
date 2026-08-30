@@ -7,13 +7,13 @@ import { serviceAreas } from "../data/areas";
 
 const title = "Melbourne Painters & Property Restoration | Ultra Brush";
 const description =
-  "Melbourne painting, restoration, flooring, gardening and small renovations for homes, rentals and commercial properties. Serving CBD, Craigieburn, Epping, Thomastown, Brunswick, Collingwood and Preston.";
+  "Ultra Brush provides Melbourne painting, restoration, flooring, gardening and small renovations. Serving CBD, Craigieburn, Epping, Thomastown, Brunswick, Collingwood and Preston.";
 const projects = [
-  { image: "/images/heritage.jpg", label: "Heritage exterior restoration", alt: "Restored Melbourne heritage home exterior" },
-  { image: "/images/interior.jpg", label: "Interior painting", alt: "Premium dark teal interior painting" },
-  { image: "/images/commercial.jpg", label: "Commercial painting", alt: "Commercial painter working safely at height" },
-  { image: "/images/deck.jpg", label: "Timber deck restoration", alt: "Restored timber deck and entrance" },
-  { image: "/images/fence.jpg", label: "Exterior timber finishes", alt: "Freshly painted white timber fence" },
+  { image: "/images/project-house.jpg", label: "Heritage exterior restoration", alt: "Single-fronted Melbourne weatherboard cottage after exterior painting" },
+  { image: "/images/project-interior.jpg", label: "Interior painting", alt: "Freshly painted sage bedroom with white sash window" },
+  { image: "/images/project-commercial.jpg", label: "Commercial painting", alt: "Painter on a scissor lift coating a Melbourne shopfront" },
+  { image: "/images/project-deck.jpg", label: "Timber deck restoration", alt: "Freshly stained backyard deck on a weatherboard home" },
+  { image: "/images/fence.jpg", label: "Exterior timber finishes", alt: "Freshly painted picket fence and posts in suburban Melbourne" },
 ];
 const audiences = [
   ["01", "Homeowners", "Thoughtful improvements that protect your home and reflect how you want it to feel."],
@@ -27,19 +27,23 @@ const audiences = [
 ];
 ---
 
-<BaseLayout title={title} description={description} image="/images/hero-banner.jpg">
+<BaseLayout
+  title={title}
+  description={description}
+  image="/images/hero-banner.jpg"
+  imageAlt="Restored Melbourne heritage home painted by Ultra Brush"
+  breadcrumbs={[{ name: "Home", path: "/" }]}
+>
   <section class="hero hero-banner">
     <img
       class="hero-banner-img"
       src="/images/hero-banner.jpg"
       width="1536"
       height="1024"
-      alt="Ultra Brush Painting & Restoration. Excellence in every detail — premium painting, restoration and property maintenance across Melbourne."
+      fetchpriority="high"
+      decoding="async"
+      alt="Restored Melbourne heritage home at dusk, painted and finished by Ultra Brush"
     />
-    <div class="hero-banner-hotspots">
-      <a class="hero-hotspot hero-hotspot-quote" href="/contact/"><span class="sr-only">Get a free quote</span></a>
-      <a class="hero-hotspot hero-hotspot-phone" href="tel:+61438285242"><span class="sr-only">Call 0438 285 242</span></a>
-    </div>
     <div class="hero-content container">
       <span class="eyebrow">Melbourne painting & restoration</span>
       <h1>Quality work that brings your <em>property back to life.</em></h1>
@@ -134,7 +138,7 @@ const audiences = [
     <div class="about-grid container">
       <div class="image-stack">
         <img src="/images/commercial.jpg" alt="Ultra Brush painter working on a Melbourne commercial property" width="720" height="900" loading="lazy" />
-        <img src="/images/interior.jpg" alt="Detailed interior painting result" width="480" height="420" loading="lazy" />
+        <img src="/images/about-finish.jpg" alt="Freshly painted cream hallway in a Melbourne period home" width="480" height="420" loading="lazy" />
       </div>
       <div class="copy-stack">
         <div>
@@ -262,7 +266,7 @@ const audiences = [
   <section class="section promise-section" aria-labelledby="promise-title">
     <div class="promise container">
       <div class="promise-media">
-        <img src="/images/heritage.jpg" alt="Restored Melbourne heritage home exterior" width="760" height="900" loading="lazy" />
+        <img src="/images/promise.jpg" alt="Cream weatherboard cottage with painted verandah and iron lace" width="760" height="900" loading="lazy" />
       </div>
       <div class="promise-copy">
         <span class="eyebrow">Our promise</span>

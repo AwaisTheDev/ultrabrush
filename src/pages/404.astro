@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Page Not Found | Ultra Brush";
+const description = "The page you requested could not be found. Return to Ultra Brush for Melbourne painting, restoration and property improvement services.";
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <section class="section page-content">
+    <div class="container" style="max-width:40rem; padding-block: clamp(4rem, 10vw, 8rem);">
+      <span class="eyebrow">404</span>
+      <h1>Page not found.</h1>
+      <p class="lede" style="margin-top:1rem">
+        That link may be out of date. Head back to the homepage or request a free quote for your Melbourne property.
+      </p>
+      <div class="hero-actions" style="margin-top:1.8rem">
+        <a class="button dark" href="/">Back to home</a>
+        <a class="button secondary" href="/contact/" style="color:var(--ink); border-color:var(--ink)">Request a quote</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+Disallow: /privacy/
+Disallow: /terms/
+
 Sitemap: https://ultrabrush.com.au/sitemap-index.xml

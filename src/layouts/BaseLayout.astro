@@ -1,21 +1,38 @@
 ---
 import "../styles/global.css";
 import { services } from "../data/services";
+import {
+  absoluteUrl,
+  breadcrumbSchema,
+  defaultOgImage,
+  localBusinessSchema,
+  siteLegalName,
+  siteName,
+  websiteSchema,
+} from "../data/seo";
 
 interface Props {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
   noindex?: boolean;
+  breadcrumbs?: { name: string; path: string }[];
+  schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title,
   description,
-  image = "/images/hero-exterior.jpg",
+  image = defaultOgImage,
+  imageAlt = "Ultra Brush painting and restoration work in Melbourne",
   noindex = false,
+  breadcrumbs = [],
+  schema = [],
 } = Astro.props;
+
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = absoluteUrl(image);
 const currentPath = Astro.url.pathname;
 const headerNav = [
   { href: "/", label: "Home" },
@@ -31,46 +48,30 @@ const footerNav = [
   { href: "/faqs/", label: "FAQs" },
   { href: "/contact/", label: "Contact" },
 ];
-const localBusiness = {
+
+const pageSchemas = Array.isArray(schema) ? schema : [schema];
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": ["HousePainter", "HomeAndConstructionBusiness"],
-  name: "Ultra Brush Painting & Restoration",
-  url: "https://ultrabrush.com.au",
-  image: new URL(image, Astro.site),
-  logo: new URL("/images/logo.svg", Astro.site),
-  email: "info@ultrabrush.com.au",
-  telephone: "+61438285242",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Melbourne",
-    addressRegion: "VIC",
-    addressCountry: "AU",
-  },
-  areaServed: [
-    "Melbourne",
-    "Melbourne CBD",
-    "Craigieburn",
-    "Epping",
-    "Thomastown",
-    "Brunswick",
-    "Collingwood",
-    "Preston",
-  ],
-  description,
-  priceRange: "$$",
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Painting, restoration and property improvement services",
-    itemListElement: services.map((service) => ({
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: service.name,
-        url: new URL(`/services/${service.slug}/`, Astro.site),
+  "@graph": [
+    localBusinessSchema(image),
+    websiteSchema(),
+    {
+      "@type": "WebPage",
+      "@id": `${canonical.href}#webpage`,
+      url: canonical.href,
+      name: title,
+      description,
+      isPartOf: { "@id": "https://ultrabrush.com.au/#website" },
+      about: { "@id": "https://ultrabrush.com.au/#business" },
+      inLanguage: "en-AU",
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: ogImage,
       },
-    })),
-  },
-  sameAs: [],
+    },
+    ...(breadcrumbs.length ? [breadcrumbSchema(breadcrumbs)] : []),
+    ...pageSchemas,
+  ],
 };
 ---
 
@@ -78,23 +79,45 @@ const localBusiness = {
 <html lang="en-AU">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={siteLegalName} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en-AU" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
     <meta name="theme-color" content="#141f38" />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+    <meta name="googlebot" content={noindex ? "noindex, nofollow" : "index, follow"} />
+    <meta name="geo.region" content="AU-VIC" />
+    <meta name="geo.placename" content="Melbourne" />
+    <meta name="format-detection" content="telephone=yes" />
+
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_AU" />
-    <meta property="og:site_name" content="Ultra Brush" />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
     <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
-    <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} is:inline />
+    <link rel="apple-touch-icon" href="/images/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -111,7 +134,7 @@ const localBusiness = {
     <header class="site-header">
       <nav class="nav container" aria-label="Main navigation">
         <a class="brand" href="/" aria-label="Ultra Brush home">
-          <img src="/images/logo.svg" width="200" height="76" alt="Ultra Brush" />
+          <img src="/images/logo.svg" width="200" height="76" alt="Ultra Brush Painting & Restoration Melbourne logo" />
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">☰</button>
         <div class="nav-links" id="nav-links">
@@ -178,6 +201,10 @@ const localBusiness = {
             <a href="/terms/">Terms of Service</a>
           </span>
         </div>
+        <p class="site-credit">
+          Web development and Design by
+          <a href="https://www.atlanticmediagroup.com.au" target="_blank" rel="noopener noreferrer">www.atlanticmediagroup.com.au</a>
+        </p>
       </div>
     </footer>
     <a class="quote-fab" href="/contact/">Get a free quote</a>

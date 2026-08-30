@@ -4,9 +4,8 @@ import { faqs } from "../data/faqs";
 
 const title = "FAQs | Ultra Brush Painting & Restoration Melbourne";
 const description =
-  "Answers about Ultra Brush quotes, bookings, service areas across Melbourne CBD, Craigieburn, Epping, Thomastown, Brunswick, Collingwood and Preston.";
+  "Common questions about Ultra Brush quotes, bookings and Melbourne service areas including CBD, Craigieburn, Epping, Thomastown, Brunswick, Collingwood and Preston.";
 const faqSchema = {
-  "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: faqs.map((item) => ({
     "@type": "Question",
@@ -16,8 +15,18 @@ const faqSchema = {
 };
 ---
 
-<BaseLayout title={title} description={description} image="/images/hero-exterior.jpg">
-  <header class="page-hero" style="--hero-image: url('/images/hero-exterior.jpg')">
+<BaseLayout
+  title={title}
+  description={description}
+  image="/images/faqs-banner.jpg"
+  imageAlt="Ultra Brush painting tools and materials ready for a Melbourne job"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "FAQs", path: "/faqs/" },
+  ]}
+  schema={faqSchema}
+>
+  <header class="page-hero" style="--hero-image: url('/images/faqs-banner.jpg')">
     <div class="container">
       <span class="eyebrow">FAQs</span>
       <h1>Straight answers<br />before you enquire.</h1>
@@ -36,5 +45,4 @@ const faqSchema = {
       </div>
     </div>
   </section>
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />
 </BaseLayout>

@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { services, type Service } from "../../data/services";
+import { serviceAreas } from "../../data/areas";
+import { serviceSchema } from "../../data/seo";
 
 export function getStaticPaths() {
   return services.map((service) => ({
@@ -15,24 +17,39 @@ interface Props {
 
 const { service } = Astro.props;
 const title = `${service.name} Melbourne | Ultra Brush`;
-const description = `${service.summary} Contact Ultra Brush for a free quote across Melbourne CBD, northern and inner-northern suburbs.`;
+const description = `${service.summary} Free quotes across Melbourne CBD, Craigieburn, Epping, Thomastown, Brunswick, Collingwood and Preston.`;
+const related = services.filter((item) => item.slug !== service.slug).slice(0, 3);
 ---
 
-<BaseLayout title={title} description={description} image={service.image}>
+<BaseLayout
+  title={title}
+  description={description}
+  image={service.image}
+  imageAlt={service.alt}
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services/" },
+    { name: service.shortName, path: `/services/${service.slug}/` },
+  ]}
+  schema={serviceSchema(service)}
+>
   <header class="page-hero" style={`--hero-image: url('${service.image}')`}>
     <div class="container">
-      <span class="eyebrow">Ultra Brush services</span>
+      <span class="eyebrow">Ultra Brush services · Melbourne</span>
       <h1>{service.name}</h1>
       <p class="lede">{service.summary}</p>
     </div>
   </header>
   <section class="section page-content">
     <div class="service-detail container">
-      <img src={service.image} alt={service.alt} width="820" height="820" />
+      <img src={service.image} alt={service.alt} width="820" height="820" loading="lazy" decoding="async" />
       <div class="copy-stack">
         <span class="eyebrow">Reliable local workmanship</span>
         <h2>Good preparation. Clear communication. A lasting result.</h2>
         <p class="lede">{service.description}</p>
+        <p>
+          Ultra Brush delivers {service.shortName.toLowerCase()} for homeowners, landlords, property managers, real estate agents, builders, designers and commercial clients across Melbourne. Whether you need a one-off refresh or coordinated property work, we keep the process clear from quote to clean-up.
+        </p>
         <ul class="check-list">
           {service.features.map((feature) => <li>{feature}</li>)}
           <li>Free, no-obligation quote</li>
@@ -40,6 +57,29 @@ const description = `${service.summary} Contact Ultra Brush for a free quote acr
         </ul>
         <div><a class="button dark" href={`/contact/?service=${service.slug}`}>Request a quote or booking</a></div>
       </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Service areas</span>
+        <h2>Available across Melbourne’s CBD, north and inner-north.</h2>
+        <p class="lede">We regularly work in {serviceAreas.join(", ")} and surrounding suburbs.</p>
+      </div>
+      <ul class="areas">
+        {serviceAreas.map((area) => <li>{area}</li>)}
+        <li>Surrounding suburbs</li>
+      </ul>
+      {related.length > 0 && (
+        <div class="related-services">
+          <h2>Related services</h2>
+          <ul class="check-list">
+            {related.map((item) => (
+              <li><a href={`/services/${item.slug}/`}>{item.name}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 </BaseLayout>

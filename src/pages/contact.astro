@@ -6,8 +6,17 @@ const title = "Free Quote or Booking Melbourne | Contact Ultra Brush";
 const description = "Request a free quote or booking from Ultra Brush for painting, restoration or property improvements in Melbourne. Call 0438 285 242 or send your project details.";
 ---
 
-<BaseLayout title={title} description={description} image="/images/deck.jpg">
-  <header class="page-hero" style="--hero-image: url('/images/deck.jpg')">
+<BaseLayout
+  title={title}
+  description={description}
+  image="/images/contact-banner.jpg"
+  imageAlt="Melbourne weatherboard streetscape where Ultra Brush provides free painting quotes"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact/" },
+  ]}
+>
+  <header class="page-hero" style="--hero-image: url('/images/contact-banner.jpg')">
     <div class="container">
       <span class="eyebrow">Quote or booking</span>
       <h1>Tell us about<br />your property.</h1>

@@ -2,19 +2,29 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const title = "Painting & Restoration Projects Melbourne | Ultra Brush";
-const description = "View recent Ultra Brush residential and commercial painting, heritage restoration, renovation and timber finishing work across Melbourne.";
+const description =
+  "Browse Ultra Brush project photos: Melbourne exterior painting, interiors, verandah restoration, rental refreshes, garden maintenance and timber finishes.";
 const projects = [
-  ["/images/interior.jpg", "Interior painting", "Premium interior repaint with heritage details"],
-  ["/images/heritage.jpg", "Heritage restoration", "Restored window surrounds and exterior finishes"],
-  ["/images/commercial.jpg", "Commercial painting", "Large-scale exterior coating and maintenance"],
-  ["/images/deck.jpg", "Deck restoration", "Repaired and refinished timber entrance deck"],
-  ["/images/fence.jpg", "Exterior timber", "Freshly painted picket fence and posts"],
-  ["/images/renovation.jpg", "Small renovations", "Coordinated door and interior upgrade"],
+  ["/images/gallery-1.jpg", "Exterior painting", "Brick terrace side wall with freshly painted frames and fascia in Melbourne"],
+  ["/images/gallery-2.jpg", "Interior painting", "Period Melbourne dining room after a careful interior repaint"],
+  ["/images/gallery-3.jpg", "Verandah restoration", "Oiled timber verandah boards and painted iron lace on a Melbourne home"],
+  ["/images/gallery-4.jpg", "Rental refresh", "Vacant Melbourne apartment after a full make-good repaint"],
+  ["/images/gallery-5.jpg", "Garden upkeep", "Mulched garden beds and trimmed roses after Melbourne property maintenance"],
+  ["/images/gallery-6.jpg", "Garage & fence", "Weatherboard garage and paling fence after exterior painting"],
 ];
 ---
 
-<BaseLayout title={title} description={description} image="/images/heritage.jpg">
-  <header class="page-hero" style="--hero-image: url('/images/heritage.jpg')">
+<BaseLayout
+  title={title}
+  description={description}
+  image="/images/gallery-banner.jpg"
+  imageAlt="Completed Melbourne painting and timber finishing projects by Ultra Brush"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Projects", path: "/gallery/" },
+  ]}
+>
+  <header class="page-hero" style="--hero-image: url('/images/gallery-banner.jpg')">
     <div class="container">
       <span class="eyebrow">Project gallery</span>
       <h1>Work that speaks<br />for itself.</h1>
@@ -26,7 +36,7 @@ const projects = [
       <div class="project-grid">
         {projects.map(([image, label, alt]) => (
           <figure class="project" style="margin:0">
-            <img src={image} alt={alt} width="760" height="760" />
+            <img src={image} alt={alt} width="760" height="760" loading="lazy" decoding="async" />
             <figcaption class="project-label">{label}</figcaption>
           </figure>
         ))}
